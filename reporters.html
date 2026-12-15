@@ -1,0 +1,3104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#17132d">
+  <meta name="description" content="Squad 3 Reporter — a colorful digital exhibition of eleven infographic presenters.">
+  <title>SQUAD 3 — REPORTER | Infographic Exhibition</title>
+  <style>
+    :root {
+      --ink: #17132d;
+      --paper: #fffdf8;
+      --muted: #77728d;
+      --purple: #8057f5;
+      --pink: #ff70b7;
+      --orange: #ff9b55;
+      --yellow: #ffd95a;
+      --cyan: #5bd8e8;
+      --green: #8cdb9a;
+      --line: rgba(23,19,45,.12);
+      --shadow: 0 22px 65px rgba(35,20,78,.14);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body.modal-open { overflow: hidden; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .15;
+      background-image: radial-gradient(rgba(36,25,69,.18) .65px, transparent .65px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(to bottom, black, transparent 70%);
+    }
+
+    .topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1240px, calc(100% - 44px));
+      margin: auto;
+      padding: 22px 0;
+      color: white;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      color: var(--ink);
+      background: var(--yellow);
+      transform: rotate(-7deg);
+      font-weight: 1000;
+      box-shadow: 4px 4px 0 rgba(255,255,255,.22);
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: .88rem;
+      font-weight: 750;
+    }
+
+    .topbar nav a {
+      text-decoration: none;
+      opacity: .83;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .topbar nav a:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .topbar .nav-cta {
+      background: white;
+      color: var(--ink);
+      padding: 10px 17px;
+      border-radius: 999px;
+      opacity: 1;
+    }
+
+    .hero {
+      min-height: 680px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      align-items: center;
+      color: white;
+      padding: 130px 22px 90px;
+      background: linear-gradient(118deg, #211641 0%, #392071 46%, #6841c7 100%);
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+
+    .hero::before {
+      width: 520px;
+      height: 520px;
+      right: -120px;
+      top: -190px;
+      background: radial-gradient(circle at 35% 35%, rgba(255,217,90,.9), rgba(255,112,183,.42) 44%, transparent 72%);
+      animation: float 10s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 430px;
+      height: 430px;
+      left: -170px;
+      bottom: -230px;
+      background: radial-gradient(circle, rgba(91,216,232,.55), transparent 68%);
+      animation: float 12s ease-in-out infinite reverse;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-particles i {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 0 14px rgba(255,255,255,.65);
+      opacity: .0;
+      animation: particleDrift var(--duration) ease-in-out var(--delay) infinite;
+    }
+
+    .hero-particles i:nth-child(1) { --x:8%; --y:22%; --size:4px; --duration:8s; --delay:-2s; }
+    .hero-particles i:nth-child(2) { --x:17%; --y:72%; --size:3px; --duration:10s; --delay:-6s; }
+    .hero-particles i:nth-child(3) { --x:29%; --y:16%; --size:5px; --duration:9s; --delay:-4s; }
+    .hero-particles i:nth-child(4) { --x:42%; --y:82%; --size:3px; --duration:11s; --delay:-1s; }
+    .hero-particles i:nth-child(5) { --x:55%; --y:27%; --size:4px; --duration:9s; --delay:-7s; }
+    .hero-particles i:nth-child(6) { --x:68%; --y:68%; --size:3px; --duration:12s; --delay:-3s; }
+    .hero-particles i:nth-child(7) { --x:79%; --y:18%; --size:5px; --duration:10s; --delay:-5s; }
+    .hero-particles i:nth-child(8) { --x:91%; --y:77%; --size:3px; --duration:8s; --delay:-2s; }
+    .hero-particles i:nth-child(9) { --x:5%; --y:49%; --size:2px; --duration:13s; --delay:-8s; }
+    .hero-particles i:nth-child(10) { --x:36%; --y:52%; --size:2px; --duration:10s; --delay:-3s; }
+    .hero-particles i:nth-child(11) { --x:73%; --y:43%; --size:2px; --duration:12s; --delay:-6s; }
+    .hero-particles i:nth-child(12) { --x:96%; --y:35%; --size:4px; --duration:9s; --delay:-4s; }
+
+    .hero-inner {
+      width: min(1240px, 100%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      color: #fff2b4;
+      font-size: .73rem;
+      letter-spacing: .14em;
+      font-weight: 850;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(140,219,154,.15);
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 8vw, 7.6rem);
+      line-height: .88;
+      letter-spacing: -.075em;
+      margin: 26px 0 20px;
+      font-weight: 1000;
+    }
+
+    h1 .squad {
+      display: block;
+      color: var(--yellow);
+    }
+
+    h1 .reporter {
+      display: block;
+      color: #fff;
+      text-shadow: 5px 7px 0 rgba(20,12,47,.22);
+    }
+
+    .hero-inner > div:first-child > * {
+      animation: heroRise .75s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .hero-inner > div:first-child > *:nth-child(2) { animation-delay: .08s; }
+    .hero-inner > div:first-child > *:nth-child(3) { animation-delay: .16s; }
+    .hero-inner > div:first-child > *:nth-child(4) { animation-delay: .24s; }
+    .hero-art { animation: heroArtEnter .9s .18s cubic-bezier(.2,.75,.25,1) both; }
+
+    .hero-copy {
+      max-width: 600px;
+      color: rgba(255,255,255,.79);
+      font-size: clamp(1rem, 1.55vw, 1.18rem);
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 31px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      text-decoration: none;
+      padding: 14px 21px;
+      font-weight: 900;
+      transition: transform .22s, box-shadow .22s, background .22s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(10,5,30,.2);
+    }
+
+    .btn-primary {
+      color: var(--ink);
+      background: var(--yellow);
+    }
+
+    .btn-ghost {
+      color: white;
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.1);
+    }
+
+    .hero-art {
+      min-height: 380px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      width: min(360px, 82vw);
+      aspect-ratio: 1;
+      border: 1px dashed rgba(255,255,255,.38);
+      border-radius: 50%;
+      position: absolute;
+      animation: spin 34s linear infinite;
+    }
+
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      background: var(--pink);
+      top: 40px;
+      left: 54px;
+      box-shadow: 0 0 25px var(--pink);
+    }
+
+    .orbit::after {
+      width: 12px;
+      height: 12px;
+      background: var(--cyan);
+      top: auto;
+      left: auto;
+      bottom: 38px;
+      right: 48px;
+      box-shadow: 0 0 25px var(--cyan);
+    }
+
+    .art-card {
+      width: min(285px, 72vw);
+      min-height: 330px;
+      padding: 25px;
+      border-radius: 28px;
+      position: relative;
+      background: linear-gradient(145deg, #ffe277, #ff9c78 55%, #ff72b8);
+      color: var(--ink);
+      box-shadow: 18px 24px 0 rgba(20,12,47,.23), var(--shadow);
+      transform: rotate(7deg);
+      animation: cardbob 5s ease-in-out infinite;
+    }
+
+    .art-card .mini-label {
+      font-size: .68rem;
+      font-weight: 1000;
+      letter-spacing: .17em;
+    }
+
+    .art-card .mini-number {
+      font-size: 6.4rem;
+      line-height: .95;
+      letter-spacing: -.1em;
+      font-weight: 1000;
+      margin-top: 30px;
+    }
+
+    .art-card .mini-title {
+      font-size: 1.42rem;
+      max-width: 170px;
+      font-weight: 1000;
+      line-height: 1.05;
+    }
+
+    .art-star {
+      position: absolute;
+      right: 18px;
+      bottom: 23px;
+      font-size: 3rem;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .sticker {
+      position: absolute;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 1000;
+      box-shadow: 0 13px 25px rgba(10,5,30,.2);
+    }
+
+    .sticker.one {
+      width: 82px;
+      height: 82px;
+      top: 8px;
+      right: 5px;
+      background: var(--cyan);
+      color: var(--ink);
+      transform: rotate(13deg);
+    }
+
+    .sticker.two {
+      width: 74px;
+      height: 74px;
+      bottom: 18px;
+      left: 2px;
+      background: var(--green);
+      color: var(--ink);
+      transform: rotate(-13deg);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,.65);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue span {
+      display: block;
+      text-align: center;
+      font-size: 1.25rem;
+      animation: bob 1.5s infinite;
+    }
+
+    .ticker {
+      overflow: hidden;
+      background: var(--yellow);
+      color: var(--ink);
+      transform: rotate(-1.4deg) scale(1.02);
+      margin: -14px 0 42px;
+      border-block: 2px solid var(--ink);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 30px;
+      padding: 13px 0;
+      font-size: .78rem;
+      font-weight: 1000;
+      letter-spacing: .16em;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-track span::after {
+      content: "✦";
+      margin-left: 30px;
+    }
+
+    main {
+      width: min(1240px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    .section-intro {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 70px 0 25px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: #8057f5;
+      text-transform: uppercase;
+      font-weight: 1000;
+      letter-spacing: .17em;
+      font-size: .72rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4.3vw, 3.7rem);
+      letter-spacing: -.06em;
+      line-height: 1.02;
+    }
+
+    .section-note {
+      max-width: 420px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      background: white;
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: .83rem;
+      font-weight: 850;
+      box-shadow: 0 6px 20px rgba(35,20,78,.05);
+    }
+
+    .stat strong { font-size: 1rem; }
+
+    .stat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .stat.pending .stat-dot { background: var(--orange); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 30px 0 20px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 15px;
+      cursor: pointer;
+      color: var(--muted);
+      background: white;
+      font-size: .82rem;
+      font-weight: 850;
+      transition: .2s;
+    }
+
+    .filter.active, .filter:hover {
+      color: white;
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .search {
+      position: relative;
+      width: min(310px, 100%);
+    }
+
+    .search input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      padding: 12px 16px 12px 42px;
+      outline: 0;
+      color: var(--ink);
+    }
+
+    .search input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(128,87,245,.12);
+    }
+
+    .search span {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .member-card {
+      --accent: #8057f5;
+      --soft: #eee8ff;
+      --glow: color-mix(in srgb, var(--accent) 26%, transparent);
+      position: relative;
+      transform-style: preserve-3d;
+      perspective: 900px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+      border: 1px solid rgba(23,19,45,.1);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 12px 30px rgba(35,20,78,.055);
+      transition: transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s, border-color .32s;
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .member-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: cardReveal .62s cubic-bezier(.2,.75,.25,1) both;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+
+    .member-card:hover {
+      transform: translateY(-10px) rotateX(1.2deg) rotateY(-1.2deg);
+      box-shadow: 0 28px 58px var(--glow), 0 10px 24px rgba(35,20,78,.09);
+      border-color: var(--accent);
+    }
+
+    .member-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 18%, var(--accent), transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s;
+    }
+
+    .member-card:hover::after { opacity: .85; }
+    .member-card:hover .card-number { text-shadow: 0 5px 24px var(--glow); transform: translateY(-2px); }
+    .member-card:hover .card-symbol { animation: symbolPop .65s cubic-bezier(.2,.8,.2,1); }
+
+    .card-art {
+      min-height: 145px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 20px;
+      background: linear-gradient(132deg, var(--soft) 0%, color-mix(in srgb, var(--accent) 17%, white) 55%, var(--soft) 100%);
+    }
+
+    .card-art::before, .card-art::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .card-art::before {
+      width: 190px;
+      height: 190px;
+      right: -42px;
+      top: -82px;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--accent) 35%, white), color-mix(in srgb, var(--accent) 8%, transparent) 68%, transparent 70%);
+      opacity: .9;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+
+    .card-art::after {
+      width: 104px;
+      height: 104px;
+      right: 72px;
+      bottom: -75px;
+      border: 12px solid color-mix(in srgb, var(--accent) 72%, white);
+      background: transparent;
+      opacity: .68;
+      animation: ringDrift 11s linear infinite;
+    }
+
+    .card-art .art-shine {
+      position: absolute;
+      z-index: 0;
+      inset: -55% auto -55% -45%;
+      width: 35%;
+      transform: rotate(24deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+      opacity: .7;
+      pointer-events: none;
+      animation: cardShine 6.5s ease-in-out infinite;
+    }
+
+    .card-art .art-orbit {
+      position: absolute;
+      z-index: 0;
+      width: 245px;
+      height: 245px;
+      right: -76px;
+      top: -110px;
+      border: 1px dashed color-mix(in srgb, var(--accent) 48%, transparent);
+      border-radius: 50%;
+      animation: ringDrift 22s linear infinite reverse;
+      pointer-events: none;
+    }
+
+    .card-number {
+      position: relative;
+      z-index: 1;
+      font-size: 4.6rem;
+      line-height: 1;
+      font-weight: 1000;
+      letter-spacing: -.1em;
+      color: var(--accent);
+      transition: transform .35s, text-shadow .35s;
+    }
+
+    .card-pill {
+      position: absolute;
+      right: 16px;
+      top: 17px;
+      z-index: 1;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: white;
+      color: var(--ink);
+      font-size: .64rem;
+      letter-spacing: .09em;
+      font-weight: 1000;
+      text-transform: uppercase;
+    }
+
+    .card-symbol {
+      position: absolute;
+      right: 23px;
+      bottom: 12px;
+      z-index: 1;
+      font-size: 2rem;
+      transform: rotate(10deg);
+      transition: transform .35s;
+      animation: symbolIdle 4s ease-in-out infinite;
+    }
+
+    .card-content {
+      padding: 19px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .member-label {
+      margin: 0 0 5px;
+      color: var(--accent);
+      font-size: .68rem;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+    }
+
+    .member-name {
+      margin: 0;
+      font-size: 1.28rem;
+      line-height: 1.15;
+      letter-spacing: -.04em;
+    }
+
+    .member-topic {
+      margin: 8px 0 16px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .view-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: .83rem;
+      font-weight: 950;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .view-link:hover { color: var(--accent); }
+
+    .arrow-circle {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--accent);
+      transition: transform .2s;
+    }
+
+    .view-link:hover .arrow-circle { transform: translateX(4px); }
+
+    .pending-card {
+      background: linear-gradient(145deg, #fff, #fffaf2);
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .pending-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+    }
+
+    .pending-card .card-art { background: linear-gradient(132deg, var(--soft), color-mix(in srgb, var(--accent) 13%, white)); }
+    .pending-card .card-number, .pending-card .member-label { color: var(--accent); }
+    .pending-card .card-pill { background: rgba(255,255,255,.88); color: var(--accent); }
+    .pending-card .arrow-circle { background: var(--accent); }
+    .pending-card .pending-message { color: color-mix(in srgb, var(--accent) 80%, #333); }
+
+    .pending-message {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      color: #ad7139;
+      font-size: .74rem;
+      font-weight: 850;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .upload-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: .76rem;
+      font-weight: 900;
+    }
+
+    .upload-link:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+      background: #faf8ff;
+    }
+
+    .upload-link input { display: none; }
+
+    .viewer-document {
+      display: none;
+      height: 100%;
+      min-height: 260px;
+      padding: 35px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .viewer-document-inner { max-width: 520px; }
+
+    .viewer-document h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+    }
+
+    .viewer-document p { color: var(--muted); }
+
+    .viewer-download {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    .upload-status {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 42px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+    }
+
+    .about-band {
+      margin: 100px 0 70px;
+      padding: clamp(25px, 5vw, 52px);
+      border-radius: 32px;
+      color: white;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-band::after {
+      content: "✳";
+      position: absolute;
+      right: 5%;
+      top: -42px;
+      color: rgba(255,217,90,.16);
+      font-size: 17rem;
+      line-height: 1;
+      transform: rotate(15deg);
+    }
+
+    .about-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .about-band h2 {
+      color: var(--yellow);
+      margin-bottom: 14px;
+    }
+
+    .about-band p {
+      color: rgba(255,255,255,.72);
+      max-width: 690px;
+      margin: 0;
+    }
+
+    .about-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .about-chips span {
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      font-size: .73rem;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 27px 22px 38px;
+      background: #f3efff;
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    footer strong { color: var(--ink); }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      flex-direction: column;
+      padding: 14px;
+      background: rgba(15,10,31,.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .viewer.open {
+      display: flex;
+      animation: fadein .24s ease both;
+    }
+
+    .viewer.open .viewer-frame-wrap {
+      animation: viewerPop .32s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .viewer-top {
+      width: min(1500px, 100%);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: white;
+    }
+
+    .viewer-heading { min-width: 0; }
+
+    .viewer-kicker {
+      margin: 0 0 3px;
+      font-size: .65rem;
+      font-weight: 950;
+      letter-spacing: .16em;
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+
+    .viewer-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.5rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: end;
+    }
+
+    .viewer-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255,255,255,.23);
+      border-radius: 999px;
+      padding: 9px 13px;
+      color: white;
+      text-decoration: none;
+      background: rgba(255,255,255,.1);
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 850;
+    }
+
+    .viewer-button:hover { background: rgba(255,255,255,.2); }
+
+    .viewer-frame-wrap {
+      width: min(1500px, 100%);
+      flex: 1;
+      min-height: 0;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #f0eef5;
+      box-shadow: 0 25px 80px rgba(0,0,0,.35);
+    }
+
+    .viewer-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: white;
+    }
+
+    .viewer-bottom {
+      width: min(1500px, 100%);
+      margin: 12px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(255,255,255,.65);
+      font-size: .76rem;
+    }
+
+    .viewer-nav { display: flex; gap: 8px; }
+
+    .viewer-nav button {
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      color: white;
+      background: transparent;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .viewer-nav button:disabled {
+      opacity: .3;
+      cursor: not-allowed;
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroArtEnter {
+      from { opacity: 0; filter: blur(5px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    @keyframes particleDrift {
+      0%,100% { opacity: 0; transform: translate3d(0, 10px, 0) scale(.7); }
+      25%,75% { opacity: .58; }
+      50% { opacity: .9; transform: translate3d(12px, -24px, 0) scale(1.25); }
+    }
+
+    @keyframes viewerPop {
+      from { opacity: .65; transform: translateY(12px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cardReveal {
+      0% { opacity: 0; translate: 0 30px; filter: blur(5px); }
+      70% { opacity: 1; filter: blur(0); }
+      100% { opacity: 1; translate: 0 0; filter: blur(0); }
+    }
+
+    @keyframes cardShine {
+      0%, 58% { left: -48%; opacity: 0; }
+      65% { opacity: .72; }
+      82%, 100% { left: 125%; opacity: 0; }
+    }
+
+    @keyframes orbFloat {
+      0%,100% { transform: translate3d(0,0,0) scale(1); }
+      50% { transform: translate3d(-13px,10px,0) scale(1.06); }
+    }
+
+    @keyframes ringDrift { to { transform: rotate(360deg); } }
+    @keyframes symbolIdle { 0%,100% { transform: rotate(10deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-4px); } }
+    @keyframes symbolPop { 0% { transform: scale(.7) rotate(-18deg); } 65% { transform: scale(1.28) rotate(18deg); } 100% { transform: scale(1) rotate(10deg); } }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(25px) translateX(-14px); }
+    }
+
+    @keyframes cardbob {
+      0%,100% { transform: rotate(7deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-13px); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes twinkle {
+      0%,100% { transform: scale(1) rotate(0); }
+      50% { transform: scale(1.2) rotate(12deg); }
+    }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr .7fr; }
+      .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .hero-art { transform: scale(.85); }
+    }
+
+    @media (max-width: 650px) {
+      .topbar {
+        width: calc(100% - 32px);
+        padding: 15px 0;
+      }
+
+      .topbar nav a:not(.nav-cta) { display: none; }
+      .topbar nav { gap: 0; }
+      .brand { font-size: .82rem; }
+
+      .hero {
+        min-height: 740px;
+        padding: 110px 18px 80px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 0;
+      }
+
+      .hero-inner .eyebrow { margin-inline: auto; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+
+      .hero-art {
+        min-height: 290px;
+        margin-top: 18px;
+        transform: scale(.78);
+      }
+
+      .scroll-cue { bottom: 15px; }
+      main { width: calc(100% - 30px); }
+
+      .section-intro {
+        align-items: start;
+        flex-direction: column;
+        margin-top: 54px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .member-card { min-height: 285px; }
+      .card-art { min-height: 126px; }
+      .toolbar { align-items: stretch; }
+      .search { width: 100%; }
+      .about-band { margin: 70px 0 45px; }
+      .viewer { padding: 8px; }
+      .viewer-top { align-items: start; }
+      .viewer-actions .viewer-button span { display: none; }
+
+      .viewer-button {
+        width: 39px;
+        height: 39px;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .viewer-bottom { font-size: .67rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* CINEMATIC MOTION UPGRADE */
+    .scroll-progress{position:fixed;top:0;left:0;height:4px;width:100%;z-index:1000;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#5bd8e8,#ffd95a,#ff70b7,#8057f5);box-shadow:0 0 16px rgba(128,87,245,.55);pointer-events:none}
+    .motion-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:999;pointer-events:none}
+    .hero:before{will-change:transform}
+    .hero h1 .squad,.hero h1 .reporter{animation:headlineFloat 5s ease-in-out infinite}
+    .hero h1 .reporter{animation-delay:-2.5s}
+    .eyebrow{animation:badgeGlow 3s ease-in-out infinite}
+    .btn-primary{position:relative;isolation:isolate;overflow:hidden}
+    .btn-primary:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:buttonSweep 4.5s ease-in-out infinite;z-index:-1}
+    .member-card{--mx:50%;--my:50%;background:linear-gradient(145deg,#fff,rgba(255,255,255,.96));}
+    .member-card:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.95),transparent 65%);transition:opacity .25s}
+    .member-card:hover:before{opacity:.5}
+    .card-art,.card-content{position:relative;z-index:1}
+    .section-intro,.stats,.toolbar,.about-inner{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
+    .section-intro.motion-in,.stats.motion-in,.toolbar.motion-in,.about-inner.motion-in{opacity:1;transform:translateY(0)}
+    .viewer.open .viewer-frame-wrap{animation:viewerCinematic .55s cubic-bezier(.16,1,.3,1) both}
+    @keyframes headlineFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @keyframes badgeGlow{0%,100%{box-shadow:0 0 0 rgba(255,217,90,0)}50%{box-shadow:0 0 25px rgba(255,217,90,.18)}}
+    @keyframes buttonSweep{0%,55%{left:-50%;opacity:0}65%{opacity:1}85%,100%{left:130%;opacity:0}}
+    @keyframes viewerCinematic{from{opacity:0;transform:translateY(28px) scale(.965);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+    @media(prefers-reduced-motion:reduce){.scroll-progress,.motion-canvas{display:none}.section-intro,.stats,.toolbar,.about-inner{opacity:1;transform:none;transition:none}}
+
+    /* EXTRA EXHIBITION ENERGY — lightweight CSS-only effects */
+    .hero {
+      background-size: 180% 180%;
+      animation: heroAurora 18s ease-in-out infinite alternate;
+    }
+    .hero::after { animation: heroGlowDrift 13s ease-in-out infinite alternate; }
+    .hero-art .art-orbit, .hero-art .orbit, .hero-art .ring { transform-origin:center; }
+    .member-card {
+      transform: translateZ(0);
+      transition: transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s ease, border-color .3s ease;
+    }
+    .member-card::after {
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+      background:linear-gradient(125deg,transparent 12%,rgba(255,255,255,.88) 28%,transparent 44%,rgba(128,87,245,.22) 70%,transparent 86%);
+      background-size:220% 220%; opacity:0; pointer-events:none;
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      transition:opacity .3s ease;
+    }
+    .member-card:hover {
+      transform:translateY(-9px) scale(1.012);
+      box-shadow:0 24px 54px rgba(50,30,100,.16);
+      border-color:rgba(128,87,245,.32);
+    }
+    .member-card:hover::after { opacity:1; animation:cardBorderSweep 2.2s linear infinite; }
+    .member-card:nth-child(3n+1) .card-art { background-image:linear-gradient(135deg,var(--soft),rgba(255,255,255,.8)); }
+    .member-card:nth-child(3n+2) .card-art { background-image:linear-gradient(135deg,rgba(91,216,232,.12),var(--soft)); }
+    .member-card:nth-child(3n) .card-art { background-image:linear-gradient(135deg,rgba(255,112,183,.12),var(--soft)); }
+    .card-pill { transition:transform .3s ease,box-shadow .3s ease; }
+    .member-card:hover .card-pill { transform:translateY(-2px);box-shadow:0 5px 18px rgba(30,20,60,.1); }
+    .view-link .arrow-circle { transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+    .view-link:hover .arrow-circle { transform:translate(3px,-3px) rotate(8deg); }
+    .save-card-button, .upload-link, .reaction-button, .viewer-button {
+      transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+    }
+    .save-card-button:hover, .upload-link:hover, .viewer-button:hover { transform:translateY(-2px);box-shadow:0 8px 20px rgba(55,35,100,.12); }
+    .btn-primary { animation:ctaBreathe 4s ease-in-out infinite; }
+    .section-intro.motion-in h2 { animation:headingPop .65s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes heroAurora { 0%{background-position:0% 30%}100%{background-position:100% 70%} }
+    @keyframes heroGlowDrift { 0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,2%,0) scale(1.06)} }
+    @keyframes cardBorderSweep { to { background-position:220% 0; } }
+    @keyframes ctaBreathe { 0%,100%{box-shadow:0 8px 24px rgba(128,87,245,.18)}50%{box-shadow:0 12px 34px rgba(128,87,245,.32)} }
+    @keyframes headingPop { from{opacity:.35;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)} }
+    @media (hover:none),(pointer:coarse) {
+      .member-card:hover { transform:none;box-shadow:0 12px 30px rgba(35,20,78,.055); }
+      .member-card:hover::after { animation:none;opacity:0; }
+      .save-card-button:hover,.upload-link:hover,.viewer-button:hover { transform:none;box-shadow:none; }
+    }
+    @media (max-width:760px) {
+      .hero { animation-duration:26s; }
+      .member-card { transition:box-shadow .25s ease,border-color .25s ease; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .hero,.hero::after,.btn-primary,.member-card:hover::after { animation:none!important; }
+      .member-card,.save-card-button,.upload-link,.reaction-button,.viewer-button { transition:none!important; }
+    }
+
+    /* VIEWER PARTICIPATION */
+    .viewer-engagement{width:min(1500px,100%);margin:10px auto 0;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08)}
+    .engagement-reactions,.engagement-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .engagement-label{color:#fff;font-size:.74rem;font-weight:900;margin-right:3px}
+    .reaction-button{border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.08);color:#fff;font-size:.72rem;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .reaction-button:hover{transform:translateY(-2px);background:rgba(255,255,255,.17)}
+    .reaction-button.selected{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    .engagement-status{color:rgba(255,255,255,.62);font-size:.67rem}
+    .engagement-actions .viewer-button{padding:7px 11px;font-size:.72rem}
+    .engagement-actions .viewer-button.is-saved{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    .viewer-toast{position:fixed;left:50%;bottom:20px;z-index:1001;transform:translate(-50%,12px);padding:10px 15px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:#fff;color:var(--ink);font-size:.78rem;font-weight:850;box-shadow:0 12px 35px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 30px);text-align:center}
+    .viewer-toast.show{opacity:1;transform:translate(-50%,0)}
+    body.modal-open .viewer-toast{bottom:86px}
+    .save-card-button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:8px 11px;background:#fff;color:var(--muted);font-size:.76rem;font-weight:900;cursor:pointer;transition:.2s}
+    .save-card-button:hover,.save-card-button.saved{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+    .save-card-button.saved{box-shadow:inset 0 0 0 1px var(--accent)}
+    @media(max-width:650px){.viewer-engagement{align-items:stretch;gap:9px;padding:9px}.engagement-reactions{gap:5px}.engagement-label{width:100%}.reaction-button{font-size:.67rem;padding:7px 8px}.engagement-status{width:100%}.engagement-actions{justify-content:space-between}.engagement-actions .viewer-button{flex:1;min-width:0;padding:8px 5px;font-size:.67rem}.viewer-toast{bottom:105px}}
+
+
+    /* RESPONSIVE + PERFORMANCE HARDENING */
+    :root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { min-width: 320px; }
+    button, input, a { touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--cyan); outline-offset: 3px;
+    }
+    .topbar, .hero-inner, main, .viewer-top, .viewer-frame-wrap, .viewer-bottom,
+    .viewer-engagement { min-width: 0; }
+    .member-card { contain: layout paint; }
+    .card-art::before, .card-art::after, .art-shine, .art-orbit { pointer-events:none; }
+    .viewer { height: 100vh; height: 100dvh; padding-bottom: calc(10px + var(--safe-bottom)); }
+    .viewer-frame-wrap { min-height: 0; }
+    .viewer-frame { display:block; }
+    .viewer-document { overflow:auto; }
+    .empty-state { grid-column: 1 / -1; }
+    .upload-link input { display:block; position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+    .upload-link { position:relative; }
+    .filter, .btn, .viewer-button, .viewer-nav button, .reaction-button,
+    .save-card-button, .upload-link { min-height: 42px; }
+    @media (hover: none), (pointer: coarse) {
+      .member-card:hover { transform: none; box-shadow: 0 12px 30px rgba(35,20,78,.055); border-color: rgba(23,19,45,.1); }
+      .member-card:hover::after, .member-card:hover::before { opacity: 0; }
+      .member-card:hover .card-symbol { animation: none; }
+      .btn:hover { transform:none; box-shadow:none; }
+    }
+    @media (max-width: 1024px) {
+      .hero { min-height: 620px; }
+      .hero-inner { grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr); gap:18px; }
+      .hero-art { transform: scale(.9); }
+      .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .member-card { min-width:0; }
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: auto; padding: 105px 18px 55px; }
+      .hero-inner { grid-template-columns: 1fr; text-align:center; }
+      .hero-inner .eyebrow { margin-inline:auto; }
+      .hero-copy { margin-inline:auto; }
+      .hero-actions { justify-content:center; }
+      .hero-art { min-height: 285px; margin-top:8px; transform:scale(.78); }
+      .section-intro { align-items:flex-start; flex-direction:column; }
+      .toolbar { align-items:stretch; }
+      .filters { width:100%; }
+      .filter { flex:1 1 auto; }
+      .search { width:100%; }
+      .viewer { padding:8px 8px calc(8px + var(--safe-bottom)); }
+      .viewer-top { flex-wrap:wrap; }
+      .viewer-heading { flex:1 1 100%; }
+      .viewer-actions { width:100%; justify-content:flex-end; }
+      .viewer-frame-wrap { border-radius:10px; }
+      .viewer-bottom { flex-wrap:wrap; }
+      .viewer-nav { margin-left:auto; }
+      .viewer-engagement { max-height:28vh; overflow:auto; }
+    }
+    @media (max-width: 520px) {
+      .topbar { width:calc(100% - 28px); padding:13px 0; }
+      .brand { gap:8px; font-size:.74rem; }
+      .brand-mark { width:34px; height:34px; }
+      .topbar nav a:not(.nav-cta) { display:none; }
+      .topbar .nav-cta { padding:9px 12px; font-size:.75rem; }
+      .hero { padding-inline:15px; }
+      h1 { font-size:clamp(3rem,15vw,5rem); }
+      .hero-actions { gap:8px; }
+      .hero-actions .btn { width:100%; padding:12px 15px; }
+      .hero-art { min-height:250px; transform:scale(.68); margin-block:-8px; }
+      main { width:calc(100% - 28px); }
+      .gallery { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .member-card { min-height:0; }
+      .card-content { padding:16px; }
+      .card-actions { align-items:flex-start; }
+      .viewer-actions { gap:5px; }
+      .viewer-button { width:42px; height:42px; padding:0; justify-content:center; }
+      .viewer-button span { display:none; }
+      .viewer-bottom { font-size:.68rem; }
+      .viewer-nav button { padding:8px 10px; }
+      .viewer-engagement { margin-top:7px; }
+      .about-band { border-radius:22px; }
+    }
+    @media (max-width: 360px) {
+      .brand { font-size:.66rem; }
+      .viewer-nav button { font-size:.68rem; }
+      .reaction-button { padding:6px 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+      .member-card { opacity:1; transform:none; }
+    }
+    @media (max-width: 760px), (prefers-reduced-motion: reduce), (update: slow) {
+      .motion-canvas { display:none !important; }
+      .hero-particles i { animation:none !important; opacity:.35; }
+      .ticker-track { animation-duration:60s; }
+    }
+
+  
+
+    /* REPORTER Q&A HUB */
+    .qa-overlay{position:fixed;inset:0;z-index:1105;display:none;align-items:center;justify-content:center;padding:clamp(8px,2.2vw,24px);background:rgba(12,9,28,.76);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+    .qa-overlay.open{display:flex;animation:fadein .2s ease both}
+    .qa-panel{width:min(900px,100%);height:min(900px,94dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:24px;background:#fbfaff;color:var(--ink);box-shadow:0 30px 100px rgba(0,0,0,.38);animation:viewerPop .28s cubic-bezier(.2,.75,.25,1) both}
+    .qa-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 16px;background:linear-gradient(125deg,#241743,#4c2b78 58%,#8057f5);color:#fff}
+    .qa-kicker{margin:0 0 5px;color:#ffe27a;font-size:.65rem;font-weight:950;letter-spacing:.16em;text-transform:uppercase}
+    .qa-header h2{margin:0;font-size:clamp(1.2rem,3vw,1.75rem);line-height:1.1;overflow-wrap:anywhere}
+    .qa-header p{margin:7px 0 0;color:rgba(255,255,255,.78);font-size:.8rem;line-height:1.45}
+    .qa-close{flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:1.15rem;cursor:pointer}
+    .qa-close:hover{background:rgba(255,255,255,.22)}
+    .qa-privacy{display:flex;align-items:center;gap:9px;padding:10px 20px;border-bottom:1px solid #ece7f7;background:#f3efff;color:#594b77;font-size:.75rem;font-weight:750}
+    .qa-privacy .qa-lock{font-size:1rem}
+    .qa-thread-wrap{display:flex;flex:1;min-height:120px;flex-direction:column;padding:15px 18px 10px;overflow:hidden}
+    .qa-thread-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#75678d;font-size:.67rem;font-weight:950;letter-spacing:.13em;text-transform:uppercase}
+    .qa-refresh{border:1px solid #e5def3;border-radius:999px;padding:7px 11px;background:#fff;color:#54436f;font-size:.72rem;font-weight:850;cursor:pointer}
+    .qa-thread-list{display:flex;flex:1;min-height:0;flex-direction:column;gap:10px;overflow:auto;padding:2px 3px 10px;overscroll-behavior:contain;scrollbar-width:thin}
+    .qa-empty,.qa-load-error{margin:auto;padding:26px 15px;text-align:center;color:#827694;font-size:.82rem;line-height:1.6}
+    .qa-empty strong{display:block;margin-bottom:5px;color:#44375e;font-size:.95rem}
+    .qa-thread-card{padding:13px 14px;border:1px solid #e9e3f3;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(45,29,80,.045)}
+    .qa-thread-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#8a809a;font-size:.68rem}
+    .qa-status{flex:0 0 auto;padding:4px 8px;border-radius:999px;background:#fff3d4;color:#8b6318;font-size:.63rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+    .qa-status.answered{background:#e5f7ee;color:#24724d}
+    .qa-question-text{margin:0;color:#34284b;font-size:.88rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .qa-answer{margin-top:11px;padding:11px 12px;border-left:3px solid #8b68ed;border-radius:0 12px 12px 0;background:#f5f1ff}
+    .qa-answer-label{display:block;margin-bottom:5px;color:#7851c9;font-size:.65rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
+    .qa-answer p{margin:0;color:#44375e;font-size:.83rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .qa-compose{padding:13px 18px 15px;border-top:1px solid #ece7f4;background:#fff}
+    .qa-fields{display:grid;grid-template-columns:minmax(150px,.72fr) minmax(0,1.8fr);gap:10px}
+    .qa-fields label,.qa-login-grid label{display:flex;min-width:0;flex-direction:column;gap:6px;color:#594d70;font-size:.72rem;font-weight:900}
+    .qa-fields input,.qa-fields textarea,.qa-login-grid input,.qa-reply-input{width:100%;min-width:0;border:1px solid #ded7ea;border-radius:12px;padding:11px 12px;background:#fcfbff;color:#29213d;font:inherit;font-size:.82rem;outline:none}
+    .qa-fields input:focus,.qa-fields textarea:focus,.qa-login-grid input:focus,.qa-reply-input:focus{border-color:#8b68ed;box-shadow:0 0 0 3px rgba(139,104,237,.12)}
+    .qa-fields textarea{min-height:72px;max-height:150px;resize:vertical;line-height:1.45}
+    .qa-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+    .qa-status-line{min-width:0;color:#8a809a;font-size:.7rem;line-height:1.4}
+    .qa-send{flex:0 0 auto;border:0;border-radius:999px;padding:11px 17px;background:linear-gradient(110deg,#8057f5,#5831a5);color:#fff;font-size:.75rem;font-weight:950;box-shadow:0 8px 18px rgba(103,69,190,.22);cursor:pointer}
+    .qa-send:hover{transform:translateY(-1px);filter:brightness(1.07)}
+    .qa-send:disabled{opacity:.55;cursor:wait;transform:none}
+    .qa-reporter-access{flex:0 0 auto;border-top:1px solid #eee9f5;background:#f8f6fc}
+    .qa-reporter-access summary{padding:11px 19px;color:#716386;font-size:.72rem;font-weight:900;cursor:pointer;user-select:none}
+    .qa-reporter-body{padding:0 18px 15px;max-height:260px;overflow:auto}
+    .qa-login-grid{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:9px}
+    .qa-login-grid .qa-send{padding:10px 14px}
+    .qa-auth-status{margin:8px 0 0;color:#807590;font-size:.71rem;line-height:1.45}
+    .qa-reporter-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#514365;font-size:.74rem;font-weight:850}
+    .qa-logout{border:1px solid #ded7ea;border-radius:999px;padding:7px 11px;background:#fff;color:#54436f;font-size:.68rem;font-weight:850;cursor:pointer}
+    .qa-reporter-queue{display:flex;flex-direction:column;gap:9px}
+    .qa-reporter-card{padding:11px;border:1px solid #e7e0f1;border-radius:13px;background:#fff}
+    .qa-reporter-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+    .qa-visitor-name{color:#6144a2;font-size:.72rem;font-weight:950}
+    .qa-reporter-card time{color:#958ba2;font-size:.65rem}
+    .qa-reporter-question{margin:0 0 9px;color:#362b4b;font-size:.8rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+    .qa-answer-form{display:flex;flex-direction:column;gap:7px}
+    .qa-reply-input{min-height:58px;resize:vertical}
+    .qa-answer-form .qa-send{align-self:flex-end;padding:8px 13px;font-size:.68rem}
+    @media(max-width:640px){
+      .qa-overlay{padding:0;align-items:stretch}
+      .qa-panel{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+      .qa-header{padding:15px 15px 13px}
+      .qa-thread-wrap{padding:12px 12px 7px}
+      .qa-compose{padding:11px 12px calc(12px + env(safe-area-inset-bottom))}
+      .qa-fields{grid-template-columns:1fr;gap:8px}
+      .qa-fields textarea{min-height:65px}
+      .qa-fields input{padding:10px 11px}
+      .qa-login-grid{grid-template-columns:1fr 1fr}
+      .qa-login-grid .qa-send{grid-column:1/-1}
+      .qa-reporter-body{max-height:34dvh;padding-right:12px;padding-left:12px}
+      .qa-privacy{padding:9px 13px;font-size:.68rem}
+      .qa-compose-footer{align-items:center}
+    }
+    @media(prefers-reduced-motion:reduce){.qa-overlay.open,.qa-panel{animation:none!important}.qa-send{transition:none!important}}
+
+  
+    /* REPORTER-ONLY ENTRY GATE */
+    body.reporter-locked{overflow:hidden}
+    .reporter-gate{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 18% 15%,rgba(128,87,245,.38),transparent 35%),radial-gradient(circle at 85% 85%,rgba(255,112,183,.22),transparent 34%),#151027;}
+    .reporter-gate[hidden]{display:none!important}
+    .reporter-gate-card{width:min(470px,100%);padding:clamp(22px,5vw,36px);border:1px solid rgba(255,255,255,.18);border-radius:26px;background:rgba(255,255,255,.97);box-shadow:0 28px 90px rgba(0,0,0,.36);}
+    .reporter-gate-kicker{margin:0 0 9px;color:#8057f5;font-size:.68rem;font-weight:950;letter-spacing:.16em;text-transform:uppercase}
+    .reporter-gate h1{margin:0;color:#241743;font-size:clamp(1.7rem,6vw,2.35rem);line-height:1.04;letter-spacing:-.04em}
+    .reporter-gate-copy{margin:12px 0 22px;color:#6f6580;font-size:.9rem;line-height:1.6}
+    .reporter-gate-form{display:grid;gap:12px}
+    .reporter-gate-form label{display:grid;gap:6px;color:#594d70;font-size:.76rem;font-weight:900}
+    .reporter-gate-form input{width:100%;min-width:0;border:1px solid #ded7ea;border-radius:13px;padding:13px 14px;background:#fcfbff;color:#29213d;font:inherit;font-size:.9rem;outline:none}
+    .reporter-gate-form input:focus{border-color:#8b68ed;box-shadow:0 0 0 3px rgba(139,104,237,.13)}
+    .reporter-gate-submit{border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(110deg,#8057f5,#5831a5);color:#fff;font-size:.82rem;font-weight:950;box-shadow:0 9px 22px rgba(103,69,190,.24);cursor:pointer}
+    .reporter-gate-submit:disabled{opacity:.6;cursor:wait}
+    .reporter-gate-status{min-height:1.4em;margin:0;color:#7c718e;font-size:.74rem;line-height:1.5}
+    .reporter-gate-note{margin:16px 0 0;padding-top:14px;border-top:1px solid #eee9f5;color:#8b8298;font-size:.68rem;line-height:1.5}
+    @media(prefers-reduced-motion:reduce){.reporter-gate *{animation:none!important;transition:none!important}}
+
+  </style>
+</head>
+
+<body class="reporter-locked">
+  <section class="reporter-gate" id="reporterGate" role="dialog" aria-modal="true" aria-labelledby="reporterGateTitle">
+    <div class="reporter-gate-card">
+      <p class="reporter-gate-kicker">SQUAD 3 · PRIVATE WORKSPACE</p>
+      <h1 id="reporterGateTitle">Reporter access<span style="color:#8057f5">.</span></h1>
+      <p class="reporter-gate-copy">This link is for the Squad 3 reporters and exhibition team. Sign in with your assigned account to open the reporter workspace.</p>
+      <form class="reporter-gate-form" id="reporterGateForm">
+        <label for="reporterGateEmail">Reporter email<input id="reporterGateEmail" type="email" autocomplete="username" placeholder="name@example.com" required></label>
+        <label for="reporterGatePassword">Password<input id="reporterGatePassword" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <button class="reporter-gate-submit" id="reporterGateSubmit" type="submit">Sign in to reporter workspace ↗</button>
+        <p class="reporter-gate-status" id="reporterGateStatus" role="status" aria-live="polite">Use the email and password assigned to your reporter account.</p>
+      </form>
+      <p class="reporter-gate-note">Only accounts assigned in the Squad 3 Supabase reporter_accounts table can continue. Visitors should use the separate visitor link.</p>
+    </div>
+  </section>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas class="motion-canvas" id="motionCanvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="hero" id="top">
+    <div class="hero-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="Squad 3 Reporter home">
+        <span class="brand-mark">S3</span>
+        <span>SQUAD 3 <span style="opacity:.58">/</span> REPORTER</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#exhibition">The Exhibition</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#exhibition">Explore Works ↗</a>
+      </nav>
+    </div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">BIT-CT 1-A2 · Digital Exhibition</div>
+
+        <h1>
+          <span class="squad">SQUAD 3</span>
+          <span class="reporter">REPORTER<span style="color:var(--pink)">.</span></span>
+        </h1>
+
+        <p class="hero-copy">
+          Eleven voices. Eleven perspectives. One creative space.
+          Explore our infographic presentations and discover the ideas each member wants to share.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#exhibition">Explore the Exhibition <span>↗</span></a>
+          <a class="btn btn-ghost" href="#about">About this project</a>
+          <button class="btn btn-ghost" id="surpriseButton" type="button">Surprise me ↗</button>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="art-card">
+          <div class="mini-label">SQUAD 03 · CREATIVE SHOWCASE</div>
+          <div class="mini-number">11</div>
+          <div class="mini-title">MINDS.<br>IDEAS.<br>INFOGRAPHICS.</div>
+          <div class="art-star">✳</div>
+        </div>
+        <div class="sticker one">CREATE<br>✦</div>
+        <div class="sticker two">SHARE<br>↗</div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">Scroll to explore <span>⌄</span></div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>LEARN</span>
+      <span>CREATE</span>
+      <span>COMMUNICATE</span>
+      <span>SHARE IDEAS</span>
+      <span>INSPIRE</span>
+      <span>LEARN</span>
+      <span>CREATE</span>
+      <span>COMMUNICATE</span>
+      <span>SHARE IDEAS</span>
+      <span>INSPIRE</span>
+    </div>
+  </div>
+
+  <main>
+    <section id="exhibition" aria-labelledby="exhibition-title">
+      <div class="section-intro">
+        <div>
+          <p class="section-kicker">The Main Event · 01</p>
+          <h2 id="exhibition-title">Meet the reporters<span style="color:var(--purple)">.</span></h2>
+        </div>
+
+        <p class="section-note">
+          Choose a reporter to open their individual work. Reporter names are managed by the exhibition team.
+        </p>
+      </div>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <span class="stat-dot"></span>
+          <strong id="loadedCount">6</strong> works uploaded
+        </div>
+
+        <div class="stat pending">
+          <span class="stat-dot"></span>
+          <strong id="pendingCount">5</strong> presentations coming
+        </div>
+
+        <div class="stat">
+          <strong>11</strong> presenters in Squad 3
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter reporters">
+          <button class="filter active" data-filter="all">All 11</button>
+          <button class="filter" data-filter="ready">Uploaded works</button>
+          <button class="filter" data-filter="pending">Coming soon</button>
+          <button class="filter" data-filter="favorites">My favorites ♡</button>
+        </div>
+
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search a reporter..." aria-label="Search presenters">
+        </label>
+      </div>
+
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState">No reporters match your search. Try another name or filter.</div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="about-inner">
+        <p class="section-kicker" style="color:var(--pink)">A shared creative space · 02</p>
+        <h2>One squad.<br>Eleven perspectives.</h2>
+        <p>
+          This digital exhibition brings the work of Squad 3 Reporter together in one place.
+          Each presenter has an individual viewing space so the audience can focus on one infographic at a time.
+          More presentations can be added as they are submitted.
+        </p>
+
+        <div class="about-chips">
+          <span>BIT-CT 1-A2</span>
+          <span>11 Presenters</span>
+          <span>Infographic Showcase</span>
+          <span>Made to Explore</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SQUAD 3 — REPORTER</strong> · Digital Infographic Exhibition<br>
+    BIT-CT 1-A2 · Learn / Create / Communicate
+  </footer>
+
+  <section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" aria-hidden="true">
+    <div class="viewer-top">
+      <div class="viewer-heading">
+        <p class="viewer-kicker">SQUAD 3 · INDIVIDUAL PRESENTATION</p>
+        <h2 class="viewer-title" id="viewerTitle">Presenter</h2>
+      </div>
+
+      <div class="viewer-actions">
+        <a class="viewer-button" id="openOriginal" href="#" target="_blank" rel="noopener">
+          <b>↗</b><span>Open original</span>
+        </a>
+
+        <button class="viewer-button" id="fullscreenButton" type="button">
+          <b>⛶</b><span>Fullscreen</span>
+        </button>
+
+        <button class="viewer-button" id="closeViewer" type="button" aria-label="Close presentation">
+          <b>✕</b><span>Close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="viewer-frame-wrap" id="frameWrap">
+      <iframe class="viewer-frame" id="viewerFrame" title="Individual infographic presentation"></iframe>
+
+      <div class="viewer-document" id="viewerDocument">
+        <div class="viewer-document-inner">
+          <h3 id="documentFileName">Presentation file</h3>
+          <p id="documentMessage">
+            This file type cannot be previewed directly in this browser.
+            Open or download the original file to view it.
+          </p>
+          <a class="viewer-download" id="downloadDocument" href="#" download>Download / Open file</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewer-engagement" id="viewerEngagement">
+      <div class="engagement-reactions">
+        <span class="engagement-label">Your reaction</span>
+        <button class="reaction-button" type="button" data-reaction="interesting">Interesting</button>
+        <button class="reaction-button" type="button" data-reaction="creative">Creative</button>
+        <button class="reaction-button" type="button" data-reaction="learned">I learned something</button>
+        <span class="engagement-status" id="reactionStatus" aria-live="polite">Choose one to respond</span>
+      </div>
+      <div class="engagement-actions">
+        <button class="viewer-button" id="favoriteButton" type="button">♡ Save</button>
+        <button class="viewer-button" id="shareButton" type="button">↗ Share</button>
+        <button class="viewer-button" id="askButton" type="button">? Ask reporter</button>
+      </div>
+    </div>
+    <div class="viewer-bottom">
+      <span id="viewerCounter">Reporter 1 of 11</span>
+      <div class="viewer-nav">
+        <button id="previousButton" type="button">← Previous</button>
+        <button id="nextButton" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+  <div class="viewer-toast" id="viewerToast" role="status" aria-live="polite"></div>
+
+  <div class="qa-overlay" id="qaModal" aria-hidden="true">
+    <section class="qa-panel" role="dialog" aria-modal="true" aria-labelledby="qaTitle" aria-describedby="qaDescription">
+      <header class="qa-header">
+        <div>
+          <p class="qa-kicker">Squad 3 · Reporter Q&A</p>
+          <h2 id="qaTitle">Ask the reporter</h2>
+          <p id="qaDescription">Ask a question and check the discussion for the reporter’s reply.</p>
+        </div>
+        <button class="qa-close" id="qaClose" type="button" aria-label="Close Ask Reporter">✕</button>
+      </header>
+      <div class="qa-privacy"><span class="qa-lock" aria-hidden="true">🔒</span><span>Your name is visible only to the assigned reporter and the exhibition administrator. Other visitors see your question without your name.</span></div>
+      <div class="qa-thread-wrap">
+        <div class="qa-thread-heading"><span>Community questions</span><button class="qa-refresh" id="qaRefresh" type="button">↻ Refresh</button></div>
+        <div class="qa-thread-list" id="qaThreadList" aria-live="polite"><div class="qa-empty">Loading questions…</div></div>
+      </div>
+      <form class="qa-compose" id="qaAskForm">
+        <div class="qa-fields">
+          <label for="qaVisitorName">Your name <span>(required)</span><input id="qaVisitorName" name="visitorName" type="text" maxlength="60" minlength="2" autocomplete="name" placeholder="Your name or class nickname" required></label>
+          <label for="qaQuestion">Your question <span>(required)</span><textarea id="qaQuestion" name="question" maxlength="1000" minlength="4" placeholder="Write your question for the reporter…" required></textarea></label>
+        </div>
+        <div class="qa-compose-footer"><span class="qa-status-line" id="qaStatus" role="status">Your name is shown only to the assigned reporter and exhibition administrator.</span><button class="qa-send" id="qaSendButton" type="submit">Send question ↗</button></div>
+      </form>
+      <details class="qa-reporter-access" id="qaReporterAccess">
+        <summary>Reporter sign in</summary>
+        <div class="qa-reporter-body">
+          <div id="qaReporterLoginWrap">
+            <form id="qaReporterLoginForm" class="qa-login-grid">
+              <label for="qaReporterEmail">Reporter email<input id="qaReporterEmail" type="email" autocomplete="username" placeholder="name@example.com" required></label>
+              <label for="qaReporterPassword">Password<input id="qaReporterPassword" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+              <button class="qa-send" type="submit" id="qaReporterLoginButton">Sign in</button>
+            </form>
+            <p class="qa-auth-status" id="qaAuthStatus" role="status">Reporter accounts must be created in Supabase Auth and assigned to a reporter by the exhibition administrator.</p>
+          </div>
+          <div id="qaReporterDashboard" hidden>
+            <div class="qa-reporter-toolbar"><span id="qaReporterIdentity">Reporter inbox</span><button class="qa-logout" id="qaReporterLogout" type="button">Sign out</button></div>
+            <div class="qa-reporter-queue" id="qaReporterQuestionList"><p class="qa-auth-status">Loading reporter questions…</p></div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // REPORTER INFORMATION
+    const DEFAULT_TOPIC = "The 3 Essential Questions";
+    const presenters = [
+      { id: 1, name: "Trazona", topic: DEFAULT_TOPIC, file: "Trazona 3eq Portfolio.html", kind: "html", accent: "#8057f5", soft: "#eee8ff", symbol: "✦" },
+      { id: 2, name: "Bautisa", topic: DEFAULT_TOPIC, file: "BAUTISA_3-EQs (1).pdf", kind: "pdf", accent: "#df7b28", soft: "#fff0df", symbol: "✎" },
+      { id: 3, name: "Escorro, Quilina", topic: DEFAULT_TOPIC, file: "ESCORRO_ Infographics 3 EQ's.pdf", kind: "pdf", accent: "#5a9d54", soft: "#e8f5dc", symbol: "✿" },
+      { id: 4, name: "Son · name to confirm", topic: DEFAULT_TOPIC, file: "SON_INFO-1.pdf", kind: "pdf", accent: "#2879ce", soft: "#e3f1ff", symbol: "✧" },
+      { id: 5, name: "Velasco, Humphrey P.", topic: DEFAULT_TOPIC, file: "VELASCO-3-EQs.pdf", kind: "pdf", accent: "#709b26", soft: "#eff6d8", symbol: "✳" },
+      { id: 6, name: "Ygonia", topic: DEFAULT_TOPIC, file: "YGONIA_3_EQ_ (1).pdf", kind: "pdf", accent: "#8c55d9", soft: "#f0e7ff", symbol: "✦" },
+      { id: 7, name: "Reporter 07", topic: DEFAULT_TOPIC, file: "", accent: "#d95778", soft: "#ffebf0", symbol: "✧" },
+      { id: 8, name: "Reporter 08", topic: DEFAULT_TOPIC, file: "", accent: "#16a6a6", soft: "#e1f7f5", symbol: "✳" },
+      { id: 9, name: "Reporter 09", topic: DEFAULT_TOPIC, file: "", accent: "#6476d9", soft: "#e9ecff", symbol: "✦" },
+      { id: 10, name: "Reporter 10", topic: DEFAULT_TOPIC, file: "", accent: "#c58a35", soft: "#fff4dc", symbol: "✎" },
+      { id: 11, name: "Reporter 11", topic: DEFAULT_TOPIC, file: "", accent: "#64748b", soft: "#edf1f5", symbol: "✧" }
+    ];
+
+    // Give every reporter a distinct, coordinated color identity.
+    const reporterPalette = [
+      ["#8057f5", "#eee8ff"], ["#df7b28", "#fff0df"], ["#419b78", "#e5f5ed"],
+      ["#2879ce", "#e3f1ff"], ["#709b26", "#eff6d8"], ["#a653cf", "#f4e8ff"],
+      ["#d95778", "#ffebf0"], ["#16a6a6", "#e1f7f5"], ["#6476d9", "#e9ecff"],
+      ["#c58a35", "#fff4dc"], ["#64748b", "#edf1f5"]
+    ];
+    presenters.forEach((presenter, index) => {
+      presenter.topic = DEFAULT_TOPIC;
+      [presenter.accent, presenter.soft] = reporterPalette[index];
+    });
+
+    // SUPABASE CONFIGURATION
+    // IMPORTANT: Use the project URL, NOT the /rest/v1/ endpoint.
+    const SUPABASE_URL = "https://hmjbincrmjaltzrtolwq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_X2xq81h_Z7AvnacMs322LA_x2hCB2vV";
+
+    const STORAGE_BUCKET = "reporter-files";
+    const TABLE_NAME = "reporter_infographics";
+
+    const supabaseConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("PASTE_YOUR") &&
+      SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
+      !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR");
+
+    const supabaseClient = supabaseConfigured && window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    // LOCAL STORAGE
+    const DB_NAME = "squad3_infographic_uploads";
+    const DB_VERSION = 1;
+    const STORE_NAME = "presenterFiles";
+
+    const uploadedFiles = new Map();
+    const remoteUploads = new Map();
+    const remoteRecords = new Map();
+    const objectUrls = new Map();
+
+    const allowedExtensions = ["pdf", "doc", "docx", "ppt", "pptx"];
+
+    let backendReady = false;
+    let backendError = false;
+
+    function openUploadDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = () => {
+          const db = request.result;
+
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "presenterId" });
+          }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("Could not open local upload storage."));
+        request.onblocked = () => reject(new Error("Local upload storage is blocked by another browser tab. Close other copies and retry."));
+      });
+    }
+
+    async function getSavedUploads() {
+      const db = await openUploadDB();
+
+      return new Promise((resolve, reject) => {
+        const request = db.transaction(STORE_NAME, "readonly")
+          .objectStore(STORE_NAME)
+          .getAll();
+
+        request.onsuccess = () => {
+          request.result.forEach(item => uploadedFiles.set(item.presenterId, item));
+          resolve();
+        };
+
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveUploadLocally(presenterId, file) {
+      const db = await openUploadDB();
+
+      return new Promise((resolve, reject) => {
+        const item = {
+          presenterId,
+          fileName: file.name,
+          fileType: file.type,
+          fileBlob: file,
+          updatedAt: Date.now()
+        };
+
+        const request = db.transaction(STORE_NAME, "readwrite")
+          .objectStore(STORE_NAME)
+          .put(item);
+
+        request.onsuccess = () => {
+          uploadedFiles.set(presenterId, item);
+          resolve(item);
+        };
+
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function getUploadUrl(presenterId) {
+      const item = uploadedFiles.get(presenterId);
+
+      if (!item) return null;
+
+      if (!objectUrls.has(presenterId)) {
+        objectUrls.set(presenterId, URL.createObjectURL(item.fileBlob));
+      }
+
+      return objectUrls.get(presenterId);
+    }
+
+    function getRemoteUploadUrl(presenterId) {
+      const item = remoteUploads.get(presenterId);
+      return item ? item.publicUrl : null;
+    }
+
+    function hasPresentation(presenter) {
+      return remoteUploads.has(presenter.id) ||
+        uploadedFiles.has(presenter.id) ||
+        Boolean(presenter.file);
+    }
+
+    // SAVE REPORTER INFORMATION TO SUPABASE
+    async function saveRemoteReporterRecord(presenter, extra = {}) {
+      const previous = remoteRecords.get(presenter.id) || {};
+
+      const record = {
+        reporter_id: presenter.id,
+        reporter_name: presenter.name,
+        topic: DEFAULT_TOPIC,
+        file_name: previous.file_name || null,
+        file_path: previous.file_path || null,
+        ...extra,
+        updated_at: new Date().toISOString(),
+        topic: DEFAULT_TOPIC
+      };
+
+      const { data, error } = await supabaseClient
+        .from(TABLE_NAME)
+        .upsert(record, { onConflict: "reporter_id" })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      remoteRecords.set(presenter.id, data);
+      return data;
+    }
+
+    // LOAD SHARED REPORTER DATA
+    async function loadSharedData() {
+      if (!supabaseClient) {
+        throw new Error("Supabase client could not be initialized. Check the CDN connection and configuration.");
+      }
+
+      const { data, error } = await supabaseClient
+        .from(TABLE_NAME)
+        .select("*");
+
+      if (error) throw error;
+
+      (data || []).forEach(record => {
+        const presenter = presenters.find(
+          p => p.id === Number(record.reporter_id)
+        );
+
+        if (!presenter) return;
+
+        // Reporter display names are fixed in this file and cannot be changed by visitors.
+        presenter.topic = DEFAULT_TOPIC;
+
+        remoteRecords.set(presenter.id, record);
+
+        if (record.file_path) {
+          const { data: publicData } = supabaseClient
+            .storage
+            .from(STORAGE_BUCKET)
+            .getPublicUrl(record.file_path);
+
+          remoteUploads.set(presenter.id, {
+            fileName: record.file_name || "infographic",
+            filePath: record.file_path,
+            publicUrl: publicData.publicUrl
+          });
+        }
+      });
+
+      backendReady = true;
+      backendError = false;
+    }
+
+    // UPLOAD FILE TO SUPABASE STORAGE
+    async function uploadSharedFile(presenterId, file) {
+      const presenter = presenters.find(p => p.id === presenterId);
+
+      if (!presenter) {
+        throw new Error("Reporter not found.");
+      }
+
+      const safeName = file.name
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z0-9._-]+/g, "_")
+        .replace(/^\.+/, "")
+        .slice(-120);
+
+      const filePath =
+        `reporter-${presenterId}/${Date.now()}-${(crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2))}-${safeName || "infographic"}`;
+
+      const { error: uploadError } = await supabaseClient
+        .storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, file, {
+          contentType: file.type || "application/octet-stream",
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const record = await saveRemoteReporterRecord(presenter, {
+        file_name: file.name,
+        file_path: filePath
+      });
+
+      const { data: publicData } = supabaseClient
+        .storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(filePath);
+
+      remoteRecords.set(presenterId, record);
+
+      remoteUploads.set(presenterId, {
+        fileName: file.name,
+        filePath,
+        publicUrl: publicData.publicUrl
+      });
+    }
+
+    function ensureBackendReady() {
+      if (supabaseConfigured && (!backendReady || backendError)) {
+        alert(
+          "The shared database is not connected yet.\n\n" +
+          "Please refresh the website and check the Supabase connection."
+        );
+
+        return false;
+      }
+
+      return true;
+    }
+
+    const reporterGate = document.getElementById("reporterGate");
+    const reporterGateForm = document.getElementById("reporterGateForm");
+    const reporterGateEmail = document.getElementById("reporterGateEmail");
+    const reporterGatePassword = document.getElementById("reporterGatePassword");
+    const reporterGateSubmit = document.getElementById("reporterGateSubmit");
+    const reporterGateStatus = document.getElementById("reporterGateStatus");
+    let reporterAccessAccount = null;
+    let reporterWorkspaceInitialized = false;
+
+    const gallery = document.getElementById("gallery");
+    const searchInput = document.getElementById("searchInput");
+    const emptyState = document.getElementById("emptyState");
+    const viewer = document.getElementById("viewer");
+    const viewerFrame = document.getElementById("viewerFrame");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const openOriginal = document.getElementById("openOriginal");
+    const viewerCounter = document.getElementById("viewerCounter");
+    const qaModal = document.getElementById("qaModal");
+    const qaThreadList = document.getElementById("qaThreadList");
+    const qaAskForm = document.getElementById("qaAskForm");
+    const qaVisitorName = document.getElementById("qaVisitorName");
+    const qaQuestion = document.getElementById("qaQuestion");
+    const qaStatus = document.getElementById("qaStatus");
+    const qaSendButton = document.getElementById("qaSendButton");
+    const qaReporterAccess = document.getElementById("qaReporterAccess");
+    const qaReporterLoginWrap = document.getElementById("qaReporterLoginWrap");
+    const qaReporterDashboard = document.getElementById("qaReporterDashboard");
+    const qaReporterQuestionList = document.getElementById("qaReporterQuestionList");
+    const qaAuthStatus = document.getElementById("qaAuthStatus");
+    const VISITOR_NAME_STORAGE_KEY = "squad3_qa_visitor_name_v1";
+    let qaPresenterId = null;
+    let qaRealtimeChannel = null;
+    let qaReporterSession = null;
+    let qaLastTrigger = null;
+    let qaPublicLoadToken = 0;
+
+
+    let activeFilter = "all";
+    let currentIndex = 0;
+    let lastViewerTrigger = null;
+
+    // Audience reactions and favorites are private to the visitor's browser.
+    const FAVORITES_STORAGE_KEY = "squad3_viewer_favorites_v1";
+    const REACTIONS_STORAGE_KEY = "squad3_viewer_reactions_v1";
+
+    function readLocalJSON(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || "null");
+        return value && typeof value === "object" ? value : fallback;
+      } catch (error) {
+        console.warn("Could not read audience preferences:", error);
+        return fallback;
+      }
+    }
+
+    const favorites = new Set(
+      (Array.isArray(readLocalJSON(FAVORITES_STORAGE_KEY, []))
+        ? readLocalJSON(FAVORITES_STORAGE_KEY, [])
+        : []).map(Number).filter(Number.isInteger)
+    );
+    const audienceReactions = readLocalJSON(REACTIONS_STORAGE_KEY, {});
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...favorites]));
+      } catch (error) {
+        console.warn("Could not save favorites:", error);
+      }
+    }
+
+    function saveReactions() {
+      try {
+        localStorage.setItem(REACTIONS_STORAGE_KEY, JSON.stringify(audienceReactions));
+      } catch (error) {
+        console.warn("Could not save reactions:", error);
+      }
+    }
+
+    function isFavorite(id) {
+      return favorites.has(Number(id));
+    }
+
+    function toggleFavorite(id) {
+      const reporterId = Number(id);
+      if (favorites.has(reporterId)) favorites.delete(reporterId);
+      else favorites.add(reporterId);
+      saveFavorites();
+      return favorites.has(reporterId);
+    }
+
+    let toastTimer = null;
+    function showViewerToast(message) {
+      const toast = document.getElementById("viewerToast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function updateViewerEngagement() {
+      const p = presenters[currentIndex];
+      if (!p) return;
+
+      const favoriteButton = document.getElementById("favoriteButton");
+      const saved = isFavorite(p.id);
+      favoriteButton.classList.toggle("is-saved", saved);
+      favoriteButton.textContent = saved ? "♥ Saved" : "♡ Save";
+      favoriteButton.setAttribute("aria-pressed", String(saved));
+
+      const currentReaction = audienceReactions[p.id] || "";
+      document.querySelectorAll(".reaction-button").forEach(button => {
+        const selected = button.dataset.reaction === currentReaction;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      document.getElementById("reactionStatus").textContent = currentReaction
+        ? "Your response is saved on this device"
+        : "Choose one to respond";
+    }
+
+    function updateReporterLink(id) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("reporter", String(id));
+      history.replaceState(history.state, "", url);
+    }
+
+    function clearReporterLink() {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has("reporter")) return;
+      url.searchParams.delete("reporter");
+      history.replaceState(history.state, "", url);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Clipboard access is unavailable in this browser.");
+    }
+
+    function safeFileUrl(file) {
+      return "./" + String(file).split("/").map(part => encodeURIComponent(part)).join("/");
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function getSavedVisitorName() {
+      try { return localStorage.getItem(VISITOR_NAME_STORAGE_KEY) || ""; }
+      catch (error) { return ""; }
+    }
+
+    function saveVisitorName(name) {
+      try { localStorage.setItem(VISITOR_NAME_STORAGE_KEY, name); }
+      catch (error) { console.warn("Could not save visitor display name:", error); }
+    }
+
+    function qaDate(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "Recently";
+      return date.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+    }
+
+    function qaSetStatus(message, isError = false) {
+      qaStatus.textContent = message;
+      qaStatus.style.color = isError ? "#b33c55" : "";
+    }
+
+    function stopQALiveUpdates() {
+      if (qaRealtimeChannel && supabaseClient) {
+        supabaseClient.removeChannel(qaRealtimeChannel).catch(error => console.warn("Could not close Q&A updates:", error));
+      }
+      qaRealtimeChannel = null;
+    }
+
+    function startQALiveUpdates() {
+      stopQALiveUpdates();
+      if (!supabaseClient || !qaPresenterId) return;
+      qaRealtimeChannel = supabaseClient
+        .channel(`squad3-qna-${qaPresenterId}`)
+        .on("postgres_changes", { event: "*", schema: "public", table: "reporter_questions", filter: `reporter_id=eq.${qaPresenterId}` }, () => {
+          loadPublicQuestions();
+          if (qaReporterSession) loadReporterQuestions();
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "reporter_answers", filter: `reporter_id=eq.${qaPresenterId}` }, () => {
+          loadPublicQuestions();
+          if (qaReporterSession) loadReporterQuestions();
+        })
+        .subscribe(status => {
+          if (status === "CHANNEL_ERROR") console.warn("Q&A live updates are unavailable; manual refresh remains available.");
+        });
+    }
+
+    function openQAModal() {
+      const presenter = presenters[currentIndex];
+      if (!presenter) return;
+      qaPresenterId = presenter.id;
+      qaLastTrigger = document.activeElement;
+      document.getElementById("qaTitle").textContent = `Ask ${presenter.name}`;
+      document.getElementById("qaDescription").textContent = `Ask ${presenter.name} about “${presenter.topic}” and follow the discussion here.`;
+      qaVisitorName.value = getSavedVisitorName();
+      qaQuestion.value = "";
+      qaSetStatus("Your name is shown only to the assigned reporter and exhibition administrator.");
+      qaModal.classList.add("open");
+      qaModal.setAttribute("aria-hidden", "false");
+      document.getElementById("qaClose").focus();
+      loadPublicQuestions();
+      startQALiveUpdates();
+      restoreReporterSession();
+    }
+
+    function closeQAModal() {
+      qaModal.classList.remove("open");
+      qaModal.setAttribute("aria-hidden", "true");
+      stopQALiveUpdates();
+      if (!viewer.classList.contains("open")) document.body.classList.remove("modal-open");
+      if (qaLastTrigger && typeof qaLastTrigger.focus === "function") qaLastTrigger.focus();
+    }
+
+    async function loadPublicQuestions() {
+      const token = ++qaPublicLoadToken;
+      if (!supabaseClient) {
+        qaThreadList.innerHTML = `<div class="qa-load-error">The question service is not connected. Please contact the exhibition administrator.</div>`;
+        return;
+      }
+      qaThreadList.innerHTML = `<div class="qa-empty">Loading questions…</div>`;
+      try {
+        const { data, error } = await supabaseClient
+          .from("reporter_questions")
+          .select("id, reporter_id, question, status, created_at, reporter_answers(answer, answered_at)")
+          .eq("reporter_id", qaPresenterId)
+          .order("created_at", { ascending: false })
+          .limit(100);
+        if (error) throw error;
+        if (token !== qaPublicLoadToken) return;
+        if (!data || !data.length) {
+          qaThreadList.innerHTML = `<div class="qa-empty"><strong>Start the conversation ✨</strong>No questions yet. Be the first to ask this reporter something.</div>`;
+          return;
+        }
+        qaThreadList.innerHTML = data.map(item => {
+          const answerRow = Array.isArray(item.reporter_answers) ? item.reporter_answers[0] : item.reporter_answers;
+          const answered = Boolean(answerRow && answerRow.answer);
+          return `
+            <article class="qa-thread-card">
+              <div class="qa-thread-meta"><time datetime="${escapeHTML(item.created_at)}">${escapeHTML(qaDate(item.created_at))}</time><span class="qa-status ${answered ? "answered" : ""}">${answered ? "Answered" : "Awaiting reply"}</span></div>
+              <p class="qa-question-text">${escapeHTML(item.question)}</p>
+              ${answered ? `<div class="qa-answer"><span class="qa-answer-label">✦ ${escapeHTML(presenters.find(p => p.id === item.reporter_id)?.name || "Reporter")} replied</span><p>${escapeHTML(answerRow.answer)}</p></div>` : ""}
+            </article>`;
+        }).join("");
+      } catch (error) {
+        console.error("Could not load reporter questions:", error);
+        if (token !== qaPublicLoadToken) return;
+        qaThreadList.innerHTML = `<div class="qa-load-error">The Q&A service is not set up yet or could not be reached. The administrator must run the supplied Supabase Q&A setup SQL. (${escapeHTML(error.message || "Connection error")})</div>`;
+      }
+    }
+
+    async function submitReporterQuestion(event) {
+      event.preventDefault();
+      if (!supabaseClient) {
+        qaSetStatus("The Q&A service is not connected yet. Please contact the exhibition administrator.", true);
+        return;
+      }
+      const visitorName = qaVisitorName.value.trim().replace(/\s+/g, " ");
+      const question = qaQuestion.value.trim();
+      if (visitorName.length < 2 || visitorName.length > 60) {
+        qaSetStatus("Enter a name between 2 and 60 characters.", true);
+        qaVisitorName.focus();
+        return;
+      }
+      if (question.length < 4 || question.length > 1000) {
+        qaSetStatus("Your question must contain 4 to 1,000 characters.", true);
+        qaQuestion.focus();
+        return;
+      }
+      qaSendButton.disabled = true;
+      qaSendButton.textContent = "Sending…";
+      qaSetStatus("Sending your question securely…");
+      try {
+        const { data, error } = await supabaseClient.rpc("submit_reporter_question", {
+          p_reporter_id: qaPresenterId,
+          p_visitor_name: visitorName,
+          p_question: question
+        });
+        if (error) throw error;
+        if (!data) throw new Error("The database did not confirm the question submission.");
+        saveVisitorName(visitorName);
+        qaQuestion.value = "";
+        qaSetStatus("Your question was sent. The reporter can see your name and reply here.");
+        await loadPublicQuestions();
+      } catch (error) {
+        console.error("Could not submit reporter question:", error);
+        qaSetStatus("Could not send the question. Check that the Supabase Q&A setup SQL has been applied. " + (error.message || ""), true);
+      } finally {
+        qaSendButton.disabled = false;
+        qaSendButton.textContent = "Send question ↗";
+      }
+    }
+
+    async function setReporterDashboard(user) {
+      if (!supabaseClient || !user) return;
+      try {
+        const { data: account, error } = await supabaseClient
+          .from("reporter_accounts")
+          .select("user_id, reporter_id, is_admin")
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (error) throw error;
+        if (!account) {
+          await supabaseClient.auth.signOut();
+          qaReporterSession = null;
+          qaReporterLoginWrap.hidden = false;
+          qaReporterDashboard.hidden = true;
+          qaAuthStatus.textContent = "This login is not assigned to a reporter. Ask the exhibition administrator to assign your account.";
+          return;
+        }
+        qaReporterSession = { user, account };
+        qaReporterLoginWrap.hidden = true;
+        qaReporterDashboard.hidden = false;
+        const reporterLabel = account.is_admin
+          ? "Exhibition administrator inbox"
+          : `${presenters.find(p => p.id === Number(account.reporter_id))?.name || "Reporter"} inbox`;
+        document.getElementById("qaReporterIdentity").textContent = reporterLabel;
+        await loadReporterQuestions();
+      } catch (error) {
+        console.error("Could not load reporter account:", error);
+        qaAuthStatus.textContent = "Could not verify reporter access. Check the Supabase setup and account assignment.";
+      }
+    }
+
+    async function restoreReporterSession() {
+      if (!supabaseClient || qaReporterSession) return;
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (data.session && data.session.user) await setReporterDashboard(data.session.user);
+      } catch (error) {
+        console.warn("Could not restore reporter session:", error);
+      }
+    }
+
+    async function loadReporterQuestions() {
+      if (!supabaseClient || !qaReporterSession) return;
+      qaReporterQuestionList.innerHTML = `<p class="qa-auth-status">Loading questions assigned to your account…</p>`;
+      try {
+        let questionQuery = supabaseClient
+          .from("reporter_questions")
+          .select("id, reporter_id, question, status, created_at, reporter_answers(answer, answered_at)")
+          .order("created_at", { ascending: false })
+          .limit(150);
+        if (!qaReporterSession.account.is_admin) {
+          questionQuery = questionQuery.eq("reporter_id", qaReporterSession.account.reporter_id);
+        }
+        const [{ data: questions, error: questionsError }, { data: identities, error: identitiesError }] = await Promise.all([
+          questionQuery,
+          supabaseClient.from("reporter_question_private").select("question_id, reporter_id, visitor_name")
+        ]);
+        if (questionsError) throw questionsError;
+        if (identitiesError) throw identitiesError;
+        const identityMap = new Map((identities || []).map(row => [row.question_id, row]));
+        if (!questions || !questions.length) {
+          qaReporterQuestionList.innerHTML = `<p class="qa-auth-status">No questions have arrived for your reporter account yet.</p>`;
+          return;
+        }
+        qaReporterQuestionList.innerHTML = questions.map(item => {
+          const identity = identityMap.get(item.id);
+          const answerRow = Array.isArray(item.reporter_answers) ? item.reporter_answers[0] : item.reporter_answers;
+          const answerText = answerRow && answerRow.answer ? answerRow.answer : "";
+          return `
+            <article class="qa-reporter-card">
+              <div class="qa-reporter-card-head"><span class="qa-visitor-name">Asked by ${escapeHTML(identity?.visitor_name || "Visitor")}</span><time>${escapeHTML(qaDate(item.created_at))}</time></div>
+              <p class="qa-reporter-question">${escapeHTML(item.question)}</p>
+              <form class="qa-answer-form" data-qa-answer-form="${escapeHTML(item.id)}" data-reporter-id="${Number(item.reporter_id)}">
+                <textarea class="qa-reply-input" name="answer" maxlength="2000" minlength="2" placeholder="Write your official reply…" required>${escapeHTML(answerText)}</textarea>
+                <button class="qa-send" type="submit">${answerText ? "Update answer" : "Send answer"} ↗</button>
+              </form>
+            </article>`;
+        }).join("");
+      } catch (error) {
+        console.error("Could not load reporter inbox:", error);
+        qaReporterQuestionList.innerHTML = `<p class="qa-auth-status">Could not load the inbox. Check that the reporter account and database permissions are configured correctly.</p>`;
+      }
+    }
+
+    async function submitReporterAnswer(event) {
+      const form = event.target.closest("[data-qa-answer-form]");
+      if (!form) return;
+      event.preventDefault();
+      const questionId = form.dataset.qaAnswerForm;
+      const reporterId = Number(form.dataset.reporterId);
+      const answerField = form.elements.answer;
+      const answer = answerField.value.trim();
+      const button = form.querySelector("button[type='submit']");
+      if (answer.length < 2 || answer.length > 2000) {
+        answerField.focus();
+        return;
+      }
+      if (!qaReporterSession || !supabaseClient) return;
+      button.disabled = true;
+      button.textContent = "Saving…";
+      try {
+        const { error } = await supabaseClient.from("reporter_answers").upsert({
+          question_id: questionId,
+          reporter_id: reporterId,
+          answer,
+          responder_uid: qaReporterSession.user.id,
+          answered_at: new Date().toISOString()
+        }, { onConflict: "question_id" });
+        if (error) throw error;
+        qaAuthStatus.textContent = "Your answer has been published to the exhibition discussion.";
+        await Promise.all([loadReporterQuestions(), loadPublicQuestions()]);
+      } catch (error) {
+        console.error("Could not save reporter answer:", error);
+        qaAuthStatus.textContent = "The answer could not be saved. Make sure you are assigned to this reporter and the database policies are installed.";
+        button.disabled = false;
+        button.textContent = "Try again ↗";
+      }
+    }
+
+    function observeCards() {
+      const cards = document.querySelectorAll(".member-card");
+
+      if (!("IntersectionObserver" in window)) {
+        cards.forEach(card => card.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .08 });
+
+      cards.forEach(card => observer.observe(card));
+    }
+
+    function reporterCanManage(reporterId) {
+      if (!reporterAccessAccount) return false;
+      return Boolean(reporterAccessAccount.is_admin || Number(reporterAccessAccount.reporter_id) === Number(reporterId));
+    }
+
+    function renderCards() {
+      presenters.forEach(p => { p.topic = DEFAULT_TOPIC; });
+      const term = searchInput.value.trim().toLowerCase();
+
+      const filtered = presenters.filter(p => {
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "ready" && hasPresentation(p)) ||
+          (activeFilter === "pending" && !hasPresentation(p)) ||
+          (activeFilter === "favorites" && isFavorite(p.id));
+
+        const matchesSearch =
+          (p.name + " " + p.topic + " " + String(p.id))
+            .toLowerCase()
+            .includes(term);
+
+        return matchesFilter && matchesSearch;
+      });
+
+      gallery.innerHTML = filtered.map(p => {
+        const ready = hasPresentation(p);
+
+        return `
+          <article class="member-card ${ready ? "" : "pending-card"}"
+            style="--accent:${p.accent};--soft:${p.soft};--reveal-delay:${Math.min(filtered.indexOf(p), 6) * 65}ms">
+
+            <div class="card-art">
+              <span class="art-shine" aria-hidden="true"></span>
+              <span class="art-orbit" aria-hidden="true"></span>
+              <span class="card-pill">${ready ? "Work uploaded" : "Coming soon"}</span>
+              <div class="card-number">${String(p.id).padStart(2, "0")}</div>
+              <div class="card-symbol">${p.symbol}</div>
+            </div>
+
+            <div class="card-content">
+              <p class="member-label">Reporter ${String(p.id).padStart(2, "0")}</p>
+              <h3 class="member-name">${escapeHTML(p.name)}</h3>
+              <p class="member-topic">${escapeHTML(p.topic)}</p>
+
+              <div class="card-actions">
+                ${
+                  hasPresentation(p)
+                    ? `<button class="view-link" type="button" data-open="${p.id}">
+                        View presentation <span class="arrow-circle">↗</span>
+                      </button>`
+                    : `<span class="pending-message">◷ Waiting for infographic</span>`
+                }
+
+                <button class="save-card-button ${isFavorite(p.id) ? "saved" : ""}"
+                  type="button" data-save="${p.id}"
+                  aria-pressed="${isFavorite(p.id)}"
+                  aria-label="${isFavorite(p.id) ? "Remove" : "Save"} ${escapeHTML(p.name)} ${isFavorite(p.id) ? "from" : "to"} favorites">
+                  ${isFavorite(p.id) ? "♥ Saved" : "♡ Save"}
+                </button>
+
+${!hasPresentation(p) && reporterCanManage(p.id) ? `
+  <label class="upload-link">
+    ↑ Upload infographic
+    <input
+      type="file"
+      data-upload="${p.id}"
+      accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+  </label>
+` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      emptyState.style.display = filtered.length ? "none" : "block";
+
+      document.getElementById("loadedCount").textContent =
+        presenters.filter(p => hasPresentation(p)).length;
+
+      document.getElementById("pendingCount").textContent =
+        presenters.filter(p => !hasPresentation(p)).length;
+
+      observeCards();
+    }
+
+    function openPresentation(id) {
+      const index = presenters.findIndex(p => p.id === id);
+
+      if (index < 0 || !hasPresentation(presenters[index])) return;
+
+      currentIndex = index;
+      lastViewerTrigger = document.activeElement;
+      updateReporterLink(id);
+      showCurrentPresentation();
+
+      viewer.classList.add("open");
+      viewer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+
+      document.getElementById("closeViewer").focus();
+    }
+
+    function showCurrentPresentation() {
+      const p = presenters[currentIndex];
+      const saved = uploadedFiles.get(p.id);
+      const remote = remoteUploads.get(p.id);
+
+      const url = remote
+        ? remote.publicUrl
+        : (saved ? getUploadUrl(p.id) : safeFileUrl(p.file));
+
+      const fileName = remote
+        ? remote.fileName
+        : (saved ? saved.fileName : p.file);
+
+      const extension = String(fileName).split(".").pop().toLowerCase();
+      const isPdf = extension === "pdf";
+      const isHtml = extension === "html" || extension === "htm";
+
+      viewerTitle.textContent = p.name + " — " + p.topic;
+      openOriginal.href = url;
+      openOriginal.download = (saved || remote) ? fileName : "";
+      viewerFrame.title = p.name + " presentation";
+
+      viewerFrame.style.display = (isPdf || isHtml) ? "block" : "none";
+
+      document.getElementById("viewerDocument").style.display =
+        (isPdf || isHtml) ? "none" : "flex";
+
+      if (isPdf || isHtml) {
+        viewerFrame.src = isPdf
+          ? url + "#view=Fit&toolbar=1&navpanes=0"
+          : url;
+      } else {
+        viewerFrame.src = "about:blank";
+
+        document.getElementById("documentFileName").textContent = fileName;
+
+        document.getElementById("documentMessage").textContent =
+          "This " + extension.toUpperCase() +
+          " file is ready. Your browser may not preview this format here, " +
+          "so use the button below to open or download the original presentation.";
+
+        const download = document.getElementById("downloadDocument");
+
+        download.href = url;
+        download.download = (saved || remote) ? fileName : "";
+      }
+
+      viewerCounter.textContent =
+        `${p.name} · Reporter ${currentIndex + 1} of ${presenters.length} · ` +
+        `${presenters.filter(x => hasPresentation(x)).length} works uploaded`;
+
+      const available = presenters
+        .map((x, i) => hasPresentation(x) ? i : -1)
+        .filter(i => i >= 0);
+
+      const pos = available.indexOf(currentIndex);
+
+      document.getElementById("previousButton").disabled = pos <= 0;
+      document.getElementById("nextButton").disabled = pos >= available.length - 1;
+      updateViewerEngagement();
+    }
+
+    function movePresentation(direction) {
+      const available = presenters
+        .map((x, i) => hasPresentation(x) ? i : -1)
+        .filter(i => i >= 0);
+
+      const pos = available.indexOf(currentIndex);
+      const next = available[pos + direction];
+
+      if (next !== undefined) {
+        currentIndex = next;
+        showCurrentPresentation();
+      }
+    }
+
+    function closePresentation() {
+      viewer.classList.remove("open");
+      viewer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      viewerFrame.src = "about:blank";
+      document.getElementById("viewerDocument").style.display = "none";
+      clearReporterLink();
+      if (lastViewerTrigger && typeof lastViewerTrigger.focus === "function") lastViewerTrigger.focus();
+    }
+
+    // OPEN PRESENTATION
+    gallery.addEventListener("click", async event => {
+      const saveButton = event.target.closest("[data-save]");
+      if (saveButton) {
+        const reporterId = Number(saveButton.dataset.save);
+        const saved = toggleFavorite(reporterId);
+        renderCards();
+        if (viewer.classList.contains("open") && presenters[currentIndex]?.id === reporterId) {
+          updateViewerEngagement();
+        }
+        showViewerToast(saved ? "Added to your favorites on this device." : "Removed from your favorites.");
+        return;
+      }
+
+      const button = event.target.closest("[data-open]");
+
+      if (button) {
+        openPresentation(Number(button.dataset.open));
+      }
+    });
+
+    // UPLOAD INFOGRAPHIC
+    gallery.addEventListener("change", async event => {
+      const input = event.target.closest("input[data-upload]");
+
+      if (!input || !input.files || !input.files[0]) return;
+
+      const file = input.files[0];
+      const extension = file.name.split(".").pop().toLowerCase();
+      const presenterId = Number(input.dataset.upload);
+
+      if (!reporterCanManage(presenterId)) {
+        alert("Your reporter account is not assigned to this presentation.");
+        input.value = "";
+        return;
+      }
+
+      if (!allowedExtensions.includes(extension)) {
+        alert("Please upload a PDF, DOC, DOCX, PPT, or PPTX file.");
+        input.value = "";
+        return;
+      }
+
+      if (file.size > 50 * 1024 * 1024) {
+        alert("The file is too large. Please choose a file smaller than 50 MB.");
+        input.value = "";
+        return;
+      }
+
+      if (!ensureBackendReady()) {
+        input.value = "";
+        return;
+      }
+
+      try {
+        if (supabaseConfigured) {
+          await uploadSharedFile(presenterId, file);
+        } else {
+          await saveUploadLocally(presenterId, file);
+        }
+
+        const oldUrl = objectUrls.get(presenterId);
+
+        if (oldUrl) {
+          URL.revokeObjectURL(oldUrl);
+        }
+
+        objectUrls.delete(presenterId);
+
+        renderCards();
+
+        alert(
+          "Infographic uploaded for " +
+          presenters.find(p => p.id === presenterId).name +
+          (supabaseConfigured
+            ? ". It is now shared with everyone."
+            : ". It is saved only in this browser because Supabase is not configured yet.")
+        );
+      } catch (error) {
+        console.error("Upload failed:", error);
+
+        alert(
+          "Upload failed.\n\n" +
+          "Error: " + (error.message || "Unknown error") +
+          "\n\nCheck your Storage permissions and database policies."
+        );
+      }
+
+      input.value = "";
+    });
+
+    // FILTERS
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+
+        renderCards();
+      });
+    });
+
+    let searchDebounce = 0;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(renderCards, 110);
+    });
+
+    document.getElementById("closeViewer")
+      .addEventListener("click", closePresentation);
+
+    document.getElementById("previousButton")
+      .addEventListener("click", () => movePresentation(-1));
+
+    document.getElementById("nextButton")
+      .addEventListener("click", () => movePresentation(1));
+
+    document.getElementById("fullscreenButton")
+      .addEventListener("click", () => {
+        const target = document.getElementById("frameWrap");
+
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.();
+        } else {
+          target.requestFullscreen?.();
+        }
+      });
+
+    document.querySelectorAll(".reaction-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const p = presenters[currentIndex];
+        if (!p) return;
+        const reaction = button.dataset.reaction;
+        if (audienceReactions[p.id] === reaction) delete audienceReactions[p.id];
+        else audienceReactions[p.id] = reaction;
+        saveReactions();
+        updateViewerEngagement();
+      });
+    });
+
+    document.getElementById("favoriteButton").addEventListener("click", () => {
+      const p = presenters[currentIndex];
+      if (!p) return;
+      const saved = toggleFavorite(p.id);
+      updateViewerEngagement();
+      renderCards();
+      showViewerToast(saved ? "Saved to your favorites on this device." : "Removed from your favorites.");
+    });
+
+    document.getElementById("shareButton").addEventListener("click", async () => {
+      const p = presenters[currentIndex];
+      if (!p) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("reporter", String(p.id));
+      const shareData = { title: `${p.name} — Squad 3 Reporter`, text: `View ${p.name}'s infographic presentation.`, url: url.href };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          showViewerToast("Presentation shared.");
+        } else {
+          await copyText(url.href);
+          showViewerToast("Direct presentation link copied.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          try {
+            await copyText(url.href);
+            showViewerToast("Direct presentation link copied.");
+          } catch (copyError) {
+            showViewerToast("Could not share automatically. Use the address bar link instead.");
+          }
+        }
+      }
+    });
+
+    document.getElementById("askButton").addEventListener("click", openQAModal);
+    document.getElementById("qaClose").addEventListener("click", closeQAModal);
+    qaModal.addEventListener("click", event => { if (event.target === qaModal) closeQAModal(); });
+    document.getElementById("qaRefresh").addEventListener("click", () => { loadPublicQuestions(); if (qaReporterSession) loadReporterQuestions(); });
+    qaAskForm.addEventListener("submit", submitReporterQuestion);
+    document.getElementById("qaReporterLoginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!supabaseClient) { qaAuthStatus.textContent = "Supabase is not connected."; return; }
+      const button = document.getElementById("qaReporterLoginButton");
+      button.disabled = true; button.textContent = "Signing in…";
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: document.getElementById("qaReporterEmail").value.trim(),
+          password: document.getElementById("qaReporterPassword").value
+        });
+        if (error) throw error;
+        await setReporterDashboard(data.user);
+      } catch (error) {
+        console.error("Reporter sign-in failed:", error);
+        qaAuthStatus.textContent = "Sign-in failed. Check your email and password, or ask the administrator to create your account.";
+      } finally { button.disabled = false; button.textContent = "Sign in"; }
+    });
+    document.getElementById("qaReporterLogout").addEventListener("click", async () => {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      qaReporterSession = null;
+      qaReporterDashboard.hidden = true;
+      qaReporterLoginWrap.hidden = false;
+      qaAuthStatus.textContent = "You have signed out.";
+    });
+    qaReporterQuestionList.addEventListener("submit", submitReporterAnswer);
+    qaReporterAccess.addEventListener("toggle", () => { if (qaReporterAccess.open) restoreReporterSession(); });
+
+    document.getElementById("surpriseButton").addEventListener("click", () => {
+      const available = presenters.filter(hasPresentation);
+      if (!available.length) {
+        showViewerToast("No presentations have been uploaded yet.");
+        return;
+      }
+      const choice = available[Math.floor(Math.random() * available.length)];
+      openPresentation(choice.id);
+    });
+
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) {
+        closePresentation();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && qaModal.classList.contains("open")) {
+        closeQAModal();
+        return;
+      }
+      if (event.key === "Escape" && viewer.classList.contains("open")) {
+        closePresentation();
+      }
+
+      if (qaModal.classList.contains("open") && event.key === "Tab") {
+        const qaFocusable = [...qaModal.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), summary, a[href], [tabindex]:not([tabindex="-1"])')]
+          .filter(el => el.offsetParent !== null);
+        if (qaFocusable.length) {
+          const first = qaFocusable[0], last = qaFocusable[qaFocusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      }
+
+      const typing = event.target && (event.target.matches("input, textarea, select") || event.target.isContentEditable);
+      if (viewer.classList.contains("open") && !typing && event.key === "ArrowRight") movePresentation(1);
+      if (viewer.classList.contains("open") && !typing && event.key === "ArrowLeft") movePresentation(-1);
+      if (viewer.classList.contains("open") && event.key === "Tab") {
+        const focusable = [...viewer.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
+          .filter(el => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+
+
+    // Touch navigation for phones and tablets.
+    (() => {
+      const surface = document.getElementById("frameWrap");
+      let startX = 0, startY = 0;
+      surface.addEventListener("touchstart", event => {
+        if (event.touches.length !== 1) return;
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+      }, { passive: true });
+      surface.addEventListener("touchend", event => {
+        if (!viewer.classList.contains("open") || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.3) movePresentation(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    // INITIALIZE WEBSITE AND CONNECT TO SUPABASE
+    async function initializeGallery() {
+      if (supabaseConfigured) {
+        try {
+          await loadSharedData();
+        } catch (error) {
+          backendError = true;
+          backendReady = false;
+
+          console.error("Could not connect to Supabase:", error);
+
+          showViewerToast("Shared gallery could not connect. Existing bundled works are still available; shared uploads are temporarily unavailable.");
+        }
+      } else {
+        backendReady = false;
+
+        try {
+          await getSavedUploads();
+        } catch (error) {
+          console.error("Could not load local uploads:", error);
+        }
+      }
+
+      renderCards();
+
+      // Open a specific presentation when the page is visited with ?reporter=ID.
+      const requestedReporter = Number(new URLSearchParams(window.location.search).get("reporter"));
+      if (Number.isInteger(requestedReporter) && presenters.some(p => p.id === requestedReporter && hasPresentation(p))) {
+        openPresentation(requestedReporter);
+      }
+    }
+
+
+    async function verifyReporterAccess(user) {
+      if (!supabaseClient || !user) throw new Error("Supabase sign-in is unavailable.");
+      const { data: account, error } = await supabaseClient
+        .from("reporter_accounts")
+        .select("user_id, reporter_id, is_admin")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (error) throw error;
+      if (!account || (!account.is_admin && !(Number(account.reporter_id) >= 1 && Number(account.reporter_id) <= 11))) {
+        await supabaseClient.auth.signOut();
+        throw new Error("This account is not assigned to a Squad 3 reporter. Contact the exhibition administrator.");
+      }
+      reporterAccessAccount = account;
+      reporterGate.hidden = true;
+      document.body.classList.remove("reporter-locked");
+      reporterGateStatus.textContent = "Access approved.";
+      if (!reporterWorkspaceInitialized) {
+        reporterWorkspaceInitialized = true;
+        await initializeGallery();
+      }
+    }
+
+    async function startReporterAccess() {
+      if (!supabaseClient) {
+        reporterGateStatus.textContent = "The sign-in service could not connect. Check your internet connection and Supabase configuration.";
+        return;
+      }
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (data.session?.user) {
+          await verifyReporterAccess(data.session.user);
+        } else {
+          reporterGateStatus.textContent = "Sign in with your assigned reporter account to continue.";
+          reporterGateEmail.focus();
+        }
+      } catch (error) {
+        console.error("Reporter access check failed:", error);
+        reporterGateStatus.textContent = error.message || "Could not verify reporter access. Please sign in again.";
+      }
+    }
+
+    reporterGateForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!supabaseClient) {
+        reporterGateStatus.textContent = "Supabase is not connected. Please contact the administrator.";
+        return;
+      }
+      reporterGateSubmit.disabled = true;
+      reporterGateSubmit.textContent = "Checking account…";
+      reporterGateStatus.textContent = "Signing in and verifying reporter access…";
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: reporterGateEmail.value.trim(),
+          password: reporterGatePassword.value
+        });
+        if (error) throw error;
+        await verifyReporterAccess(data.user);
+        reporterGatePassword.value = "";
+      } catch (error) {
+        console.error("Reporter sign-in failed:", error);
+        reporterGateStatus.textContent = error.message || "Sign-in failed. Check your email and password.";
+      } finally {
+        reporterGateSubmit.disabled = false;
+        reporterGateSubmit.textContent = "Sign in to reporter workspace ↗";
+      }
+    });
+
+
+    // PREMIUM MICRO-INTERACTIONS: scroll reveal, pointer depth and celebratory bursts.
+    (() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progress = document.getElementById('scrollProgress');
+      const canvas = document.getElementById('motionCanvas');
+      const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      const lowPower = matchMedia('(max-width: 760px)').matches || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.connection && navigator.connection.saveData);
+      let particles = [], raf = 0;
+      const resize = () => { if (!ctx) return; const dpr=Math.min(devicePixelRatio||1, lowPower ? 1 : 1.5); canvas.width=innerWidth*dpr; canvas.height=innerHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); };
+      resize(); if (ctx) addEventListener('resize',resize,{passive:true});
+      const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?scrollY/max:0})`;};
+      addEventListener('scroll',updateProgress,{passive:true}); updateProgress();
+      if (!reduce && 'IntersectionObserver' in window) {
+        const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('motion-in');reveal.unobserve(e.target)}}),{threshold:.12});
+        document.querySelectorAll('.section-intro,.stats,.toolbar,.about-inner').forEach(el=>reveal.observe(el));
+      } else document.querySelectorAll('.section-intro,.stats,.toolbar,.about-inner').forEach(el=>el.classList.add('motion-in'));
+      document.addEventListener('pointermove',e=>{const card=e.target.closest?.('.member-card');if(card){const r=card.getBoundingClientRect();card.style.setProperty('--mx',`${e.clientX-r.left}px`);card.style.setProperty('--my',`${e.clientY-r.top}px`);}}, {passive:true});
+      function burst(x,y,count=90){if(reduce || lowPower || !ctx)return; count=Math.min(count,55); const colors=['#ffd95a','#ff70b7','#5bd8e8','#8cdb9a','#8057f5'];for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*7;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,g:.13,life:55+Math.random()*35,size:2+Math.random()*4,color:colors[i%colors.length],spin:Math.random()*6});}if(!raf)animate();}
+      function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.life--;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.spin+=.08);ctx.globalAlpha=Math.min(1,p.life/22);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.7);ctx.restore();}if(particles.length)raf=requestAnimationFrame(animate);else{cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,innerWidth,innerHeight);}}
+      document.addEventListener('click',e=>{if(e.target.closest('.btn-primary,.nav-cta,[data-open],.view-link'))burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,65);});
+      // A subtle welcome sparkle when the exhibition first appears.
+      if(!reduce && !lowPower && !sessionStorage.getItem('squad3-welcomed')){setTimeout(()=>{burst(innerWidth*.5,innerHeight*.32,45);sessionStorage.setItem('squad3-welcomed','1')},850);}
+    })();
+
+    startReporterAccess();
+  </script>
+</body>
+</html>
